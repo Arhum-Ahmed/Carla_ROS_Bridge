@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  carla-ros2-bridge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: carla-ros2-bridge:latest
+    container_name: carla-ros2-bridge
+    network_mode: host
+    environment:
+      - DISPLAY=${DISPLAY}
+      - CARLA_HOST=localhost
+      - QT_X11_NO_MITSHM=1
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      # Mount demo scripts - editable from host!
+      - ./demo_scripts:/root/demo_scripts:rw
+    stdin_open: true
+    tty: true
+    privileged: true
+    command: bash
