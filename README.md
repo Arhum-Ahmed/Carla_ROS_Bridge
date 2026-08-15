@@ -1,0 +1,3 @@
+# CARLA ROS 2 Bridge (Dockerized Setup)
+
+A streamlined, fully containerized environment for running the CARLA Simulator ROS 2 Bridge. This project uses Docker and Docker Compose to eliminate typical environment setup issues, providing an out-of-the-box working bridge between CARLA 0.9.16 and ROS 2 Humble. It features X11 forwarding for GUI support and mounts a local `demo_scripts` directory, allowing you to develop and run ROS 2 nodes or Python scripts seamlessly on your host machine without needing to rebuild the Docker container.
